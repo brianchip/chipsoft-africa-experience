@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Dark sections are a wrapper class, not a site theme: `.dark` (corporate night) or `.dark navy` (AI deep navy) flips the semantic tokens; `.light-surface` returns a subtree to light. Why: one brand with two intensities, no hard-coded colours in components.
+- All copy and data for services, projects and AI examples live in `src/lib/*.ts`; components only render them. Why: the six service pages share one template (`src/routes/services.$slug.tsx`).
+- Every enquiry button goes through `useBrief().openBrief()` (`src/components/brief-dialog.tsx`), which hands off to the visitor's email or WhatsApp. Nothing is stored and there is no backend. Why: the design specification requires a review-and-send handoff.
+- Calculation and message rules live in `src/lib/calc.ts` and `src/lib/brief.ts` with tests in `src/test/`. Why: they are the rules the owner specified.
+- Web fonts load from a `<link>` in `src/routes/__root.tsx`, not a CSS `@import` of a font package. Why: the package's font URLs 404 in the dev server.
