@@ -81,7 +81,7 @@ function ServicePage() {
 
   return (
     <>
-      <section className="dark bg-background bg-hero text-foreground">
+      <section className="editorial-surface border-b bg-background bg-hero text-foreground">
         <div className="wrap grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
           <div className="animate-rise">
             <Link
@@ -113,7 +113,7 @@ function ServicePage() {
           </h2>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {service.offerings.map((offering, index) => (
-              <article key={offering.title} className="rounded-3xl border p-7">
+              <article key={offering.title} className="rounded-lg border p-7">
                 <p className="font-serif text-3xl text-primary">0{index + 1}</p>
                 <h3 className="mt-3 text-xl font-bold">{offering.title}</h3>
                 <p className="mt-2 text-muted-foreground">{offering.text}</p>
@@ -160,7 +160,7 @@ function ServicePage() {
                   key={item.slug}
                   to="/services/$slug"
                   params={{ slug: item.slug }}
-                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-2xl border p-5 transition-colors hover:border-primary"
+                  className="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 rounded-lg border p-5 transition-colors hover:border-primary"
                 >
                   <item.icon className="size-7 text-primary" strokeWidth={1.5} />
                   <span>
@@ -175,7 +175,7 @@ function ServicePage() {
         </div>
       </section>
 
-      <section className="dark navy bg-background text-foreground">
+      <section className="editorial-surface border-y bg-secondary text-foreground">
         <div className="wrap flex flex-wrap items-center justify-between gap-6 py-14">
           <div>
             <h2 className="text-3xl font-bold">Ready to talk about {service.name}?</h2>

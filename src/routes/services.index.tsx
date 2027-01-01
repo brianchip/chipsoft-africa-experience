@@ -26,7 +26,7 @@ function ServicesPage() {
   const { openBrief } = useBrief();
   return (
     <>
-      <section className="dark bg-background bg-hero text-foreground">
+      <section className="editorial-surface border-b bg-background bg-hero text-foreground">
         <div className="wrap py-16 md:py-24">
           <p className="eyebrow">Services</p>
           <h1 className="mt-4 max-w-4xl text-5xl font-extrabold leading-none tracking-tight md:text-7xl">
@@ -42,7 +42,7 @@ function ServicesPage() {
       <section className="py-16 md:py-24">
         <div className="wrap grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {SERVICES.map((service) => (
-            <article key={service.slug} className="flex flex-col rounded-3xl border bg-card p-7">
+            <article key={service.slug} className="flex flex-col rounded-lg border bg-card p-7">
               <service.icon className="size-9 text-primary" strokeWidth={1.5} />
               <h2 className="mt-5 text-2xl font-bold">{service.name}</h2>
               <p className="mt-2 text-muted-foreground">{service.outcome}</p>
@@ -65,7 +65,7 @@ function ServicesPage() {
         </div>
       </section>
 
-      <section className="dark navy bg-background text-foreground">
+      <section className="editorial-surface border-y bg-secondary text-foreground">
         <div className="wrap flex flex-wrap items-center justify-between gap-6 py-14">
           <div>
             <h2 className="text-3xl font-bold">Not sure which service fits?</h2>

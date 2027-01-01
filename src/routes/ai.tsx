@@ -60,7 +60,7 @@ function AiPage() {
 
   return (
     <>
-      <section className="dark navy bg-background text-foreground">
+      <section className="editorial-surface border-y bg-secondary text-foreground">
         <div className="wrap grid items-center gap-12 py-14 lg:grid-cols-[1.05fr_1fr] lg:py-20">
           <div className="animate-rise">
             <p className="eyebrow">ChipSoft AI / Intelligence at work</p>
@@ -188,7 +188,7 @@ function AiPage() {
         </div>
       </section>
 
-      <section className="dark navy bg-background text-foreground">
+      <section className="editorial-surface border-y bg-secondary text-foreground">
         <div className="wrap flex flex-wrap items-center justify-between gap-8 py-16">
           <div className="max-w-2xl">
             <h2 className="font-serif text-4xl leading-tight md:text-5xl">

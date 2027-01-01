@@ -3,6 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Bot, CalendarDays, Nfc, ShoppingBasket } from "lucide-react";
 
 import { useBrief } from "@/components/brief-dialog";
+import landscapeAsset from "@/assets/african-landscape.jpg.asset.json";
 import { RegionMap } from "@/components/region-map";
 import { Button } from "@/components/ui/button";
 import {
@@ -85,29 +86,104 @@ function Index() {
 
   return (
     <>
-      <div className="dark bg-background bg-hero text-foreground">
-        <section>
-          <div className="wrap grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_1fr] lg:py-24">
-            <div className="animate-rise">
-              <p className="eyebrow">Digital agency in Zimbabwe</p>
-              <h1 className="mt-5 text-[clamp(2.9rem,7.2vw,6.15rem)] font-extrabold leading-[0.95] tracking-tight">
-                Building Africa's <span className="text-primary">digital future.</span>
-              </h1>
-              <p className="mt-6 max-w-xl text-lg text-muted-foreground md:text-xl">
-                We design and build websites, apps, brands and practical AI for organisations that
-                want to work smarter and reach more people.
-              </p>
-              <div className="mt-9 flex flex-wrap gap-3">
-                <Button variant="glow" size="pill" onClick={() => openBrief()}>
-                  Start a Project <ArrowRight />
-                </Button>
-                <Button asChild variant="quiet" size="pill">
-                  <a href="#work">Explore Our Work</a>
-                </Button>
-              </div>
-            </div>
-            <RegionMap />
+      <div className="bg-background text-foreground">
+        <section className="editorial-hero wrap">
+          <p className="eyebrow hero-eyebrow">
+            Ideas without borders <span /> Harare, Zimbabwe
+          </p>
+          <svg viewBox="0 0 1200 230" className="hero-wordmark" role="img" aria-label="ChipSoft">
+            <defs>
+              <clipPath id="chipsoft-type">
+                <text
+                  x="600"
+                  y="207"
+                  textAnchor="middle"
+                  textLength="1200"
+                  lengthAdjust="spacingAndGlyphs"
+                  fontFamily="Inter, sans-serif"
+                  fontSize="241"
+                  fontWeight="800"
+                  letterSpacing="-14"
+                >
+                  CHIPSOFT
+                </text>
+              </clipPath>
+            </defs>
+            <image
+              href={landscapeAsset.url}
+              width="1200"
+              height="675"
+              y="-130"
+              preserveAspectRatio="xMidYMid slice"
+              clipPath="url(#chipsoft-type)"
+            />
+          </svg>
+          <div className="hero-scene" aria-hidden="true">
+            <img
+              src={landscapeAsset.url}
+              alt=""
+              width={1792}
+              height={1008}
+              fetchPriority="high"
+              className="size-full object-cover"
+            />
           </div>
+          <div className="hero-content animate-rise">
+            <h1 className="text-[clamp(2.6rem,4.6vw,4.5rem)] font-extrabold leading-[0.98] tracking-tight">
+              Building Africa's <span className="text-primary">digital future.</span>
+            </h1>
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground md:text-base">
+              We design and build websites, apps, brands and practical AI for organisations that
+              want to work smarter and reach more people.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Button variant="glow" size="pill" onClick={() => openBrief()}>
+                Start a Project <ArrowRight />
+              </Button>
+              <Button asChild variant="quiet" size="pill">
+                <a href="#work">Explore Our Work</a>
+              </Button>
+            </div>
+          </div>
+          <aside className="hero-rail" aria-label="Our capabilities">
+            <span className="text-4xl" aria-hidden="true">
+              ✳
+            </span>
+            <p className="eyebrow">
+              Design.
+              <br />
+              Build.
+              <br />
+              Connect.
+            </p>
+            {[
+              { icon: ShoppingBasket, label: "Web & apps" },
+              { icon: Nfc, label: "Brand & marketing" },
+              { icon: Bot, label: "Practical AI" },
+            ].map((item) => (
+              <div key={item.label} className="border-t pt-5">
+                <item.icon className="mx-auto size-6" strokeWidth={1} />
+                <p className="mt-2 text-[10px] leading-tight">{item.label}</p>
+              </div>
+            ))}
+          </aside>
+          <div className="hero-bottom">
+            <div className="flex flex-wrap gap-6 text-xs">
+              <p>
+                <strong className="block text-lg">06</strong>Core services
+              </p>
+              <p className="border-l pl-6">
+                <strong className="block text-lg">Harare</strong>Made in Zimbabwe
+              </p>
+              <p className="border-l pl-6">
+                <strong className="block text-lg">Human-first</strong>Practical AI
+              </p>
+            </div>
+            <Link to="/ai" className="flex items-center gap-4 text-xs uppercase tracking-[0.2em]">
+              Explore ChipSoft AI <ArrowRight className="size-4" />
+            </Link>
+          </div>
+          <p className="hero-caption">AI-generated landscape · Illustrative, not a real location</p>
         </section>
 
         <section aria-labelledby="services-heading" className="pb-16 lg:pb-24">
@@ -122,7 +198,7 @@ function Index() {
                   to="/services/$slug"
                   params={{ slug: service.slug }}
                   aria-label={service.name}
-                  className="group flex flex-col gap-4 rounded-3xl border bg-card p-4 transition-all hover:-translate-y-1 hover:border-primary md:p-6"
+                  className="group flex flex-col gap-6 border-t bg-transparent p-4 transition-all hover:-translate-y-1 hover:border-primary md:p-6"
                 >
                   <service.icon className="size-7 text-primary" strokeWidth={1.5} />
                   <span className="flex items-center justify-between gap-2 font-semibold">
@@ -135,6 +211,24 @@ function Index() {
           </div>
         </section>
       </div>
+
+      <section className="border-y bg-secondary/40 py-16 md:py-20">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-2">
+          <div>
+            <p className="eyebrow">Rooted here. Looking ahead.</p>
+            <h2 className="mt-4 max-w-md text-4xl font-bold tracking-tight md:text-5xl">
+              African ideas.
+              <br />
+              <span className="font-serif font-normal italic">A wider horizon.</span>
+            </h2>
+            <p className="mt-5 max-w-md text-muted-foreground">
+              Explore our home base and the regional markets we are interested in. Select a country
+              to take a closer look.
+            </p>
+          </div>
+          <RegionMap />
+        </div>
+      </section>
 
       <section id="work" aria-labelledby="work-heading" className="py-16 md:py-24">
         <div className="wrap">

@@ -29,7 +29,7 @@ export function SolutionFinder() {
               type="button"
               aria-pressed={item.id === selectedId}
               onClick={() => setSelectedId(item.id)}
-              className="flex cursor-pointer items-center justify-between rounded-xl border bg-background px-5 py-4 text-left text-lg font-medium transition-colors hover:border-primary aria-pressed:border-primary aria-pressed:bg-secondary"
+              className="flex cursor-pointer items-center justify-between rounded-lg border bg-background px-5 py-4 text-left text-lg font-medium transition-colors hover:border-primary aria-pressed:border-primary aria-pressed:bg-secondary"
             >
               {item.challenge}
               <ArrowRight className="size-5 text-primary" />
@@ -40,7 +40,7 @@ export function SolutionFinder() {
 
       <div
         aria-live="polite"
-        className="dark navy flex flex-col rounded-xl bg-background p-7 text-foreground shadow-(--shadow-soft) md:p-9"
+        className="border bg-secondary flex flex-col rounded-lg bg-background p-7 text-foreground shadow-(--shadow-soft) md:p-9"
       >
         <p className="eyebrow">Recommended starting point</p>
         <p className="mt-3 font-serif text-4xl" data-testid="solution-offer">
@@ -151,7 +151,7 @@ export function WorkloadEstimator() {
         </div>
       </div>
 
-      <div className="flex flex-col rounded-xl border bg-background p-7 shadow-(--shadow-soft) md:p-9">
+      <div className="flex flex-col rounded-lg border bg-background p-7 shadow-(--shadow-soft) md:p-9">
         <p className="text-sm font-semibold text-muted-foreground">Your current workload</p>
         <div role="status" className="mt-3 grid grid-cols-2 gap-4">
           <div>
@@ -236,7 +236,7 @@ export function ProjectJourney() {
         />
       </div>
 
-      <div className="mt-6 grid gap-6 rounded-xl border bg-background p-7 md:grid-cols-[1.4fr_1fr_auto] md:items-center md:p-9">
+      <div className="mt-6 grid gap-6 rounded-lg border bg-background p-7 md:grid-cols-[1.4fr_1fr_auto] md:items-center md:p-9">
         <div aria-live="polite">
           <p className="text-sm font-semibold text-primary">
             Step {index + 1} of {JOURNEY.length} · {progress}%

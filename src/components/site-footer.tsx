@@ -9,7 +9,7 @@ const footerLink = "text-sm text-muted-foreground transition-colors hover:text-p
 
 export function SiteFooter() {
   return (
-    <footer className="dark navy bg-background text-foreground">
+    <footer className="border-t bg-secondary text-foreground">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.3fr_1fr_1fr_1.2fr]">
         <div>
           <Wordmark />

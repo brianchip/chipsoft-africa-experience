@@ -135,7 +135,7 @@ export const Simulator = forwardRef<SimulatorHandle>(function Simulator(_props, 
       </div>
 
       <div className="mt-6 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
-        <div className="rounded-xl border bg-background p-5 shadow-(--shadow-soft) md:p-6">
+        <div className="rounded-lg border bg-background p-5 shadow-(--shadow-soft) md:p-6">
           <div className="flex items-center justify-between gap-3 border-b pb-3">
             <p className="min-w-0 truncate text-sm font-semibold">{industry.business}</p>
             <Button variant="quiet" size="sm" onClick={replay} disabled={playing}>
@@ -164,7 +164,7 @@ export const Simulator = forwardRef<SimulatorHandle>(function Simulator(_props, 
           </ol>
         </div>
 
-        <div className="dark navy flex flex-col rounded-xl bg-background p-5 text-foreground shadow-(--shadow-soft) md:p-6">
+        <div className="border bg-secondary flex flex-col rounded-lg bg-background p-5 text-foreground shadow-(--shadow-soft) md:p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="flex items-center gap-2 text-sm font-semibold">
               <ClipboardList className="size-4 text-primary" /> Sample lead record

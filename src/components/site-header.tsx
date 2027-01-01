@@ -7,7 +7,7 @@ import { useBrief } from "@/components/brief-dialog";
 import { Button } from "@/components/ui/button";
 
 const linkClass =
-  "rounded-full px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary";
+  "px-4 py-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground data-[status=active]:text-primary lg:border-r lg:last:border-r-0";
 
 export function Wordmark() {
   return (
@@ -67,8 +67,8 @@ export function SiteHeader() {
   useEffect(() => setMenuOpen(false), [pathname]);
 
   return (
-    <header className="dark sticky top-0 z-40 border-b bg-background text-foreground">
-      <div className="wrap flex h-18 items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/95 text-foreground backdrop-blur-md">
+      <div className="wrap flex h-20 items-center justify-between gap-4">
         <Link to="/" aria-label="ChipSoft Africa home" className="rounded-md">
           <Wordmark />
         </Link>
