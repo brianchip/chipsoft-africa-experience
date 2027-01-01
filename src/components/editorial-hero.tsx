@@ -69,6 +69,14 @@ const CAPABILITIES: Capability[] = [
   },
 ];
 
+const HERO_CLOUDS = [
+  { id: "cloud-1", className: "hero-cloud hero-cloud-1" },
+  { id: "cloud-2", className: "hero-cloud hero-cloud-2" },
+  { id: "cloud-3", className: "hero-cloud hero-cloud-3" },
+  { id: "cloud-4", className: "hero-cloud hero-cloud-4" },
+  { id: "cloud-5", className: "hero-cloud hero-cloud-5" },
+];
+
 function formatHarareTime() {
   return new Intl.DateTimeFormat("en-ZW", {
     timeZone: "Africa/Harare",
@@ -173,6 +181,29 @@ export function EditorialHero() {
           style={{ objectPosition: active ? active.scenePos : "50% 50%" }}
           className="hero-scene-img size-full object-cover"
         />
+      </div>
+      <div className="hero-clouds" aria-hidden="true">
+        {HERO_CLOUDS.map((cloud) => (
+          <svg
+            key={cloud.id}
+            viewBox="0 0 420 120"
+            className={cloud.className}
+            fill="none"
+          >
+            <g className="hero-cloud-shadow">
+              <ellipse cx="210" cy="84" rx="164" ry="14" />
+              <ellipse cx="140" cy="78" rx="92" ry="16" />
+              <ellipse cx="282" cy="79" rx="96" ry="15" />
+            </g>
+            <g className="hero-cloud-body">
+              <ellipse cx="118" cy="70" rx="88" ry="19" />
+              <ellipse cx="204" cy="54" rx="86" ry="27" />
+              <ellipse cx="294" cy="68" rx="96" ry="20" />
+              <ellipse cx="172" cy="74" rx="116" ry="17" />
+              <ellipse cx="256" cy="75" rx="108" ry="16" />
+            </g>
+          </svg>
+        ))}
       </div>
       <div key={active?.id ?? "overview"} className="hero-content animate-rise">
         <h1 className="text-[clamp(2.6rem,4.6vw,4.5rem)] font-extrabold leading-[0.98] tracking-tight">
