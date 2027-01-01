@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Bot, CalendarDays, Nfc, ShoppingBasket } from "lucide-react";
 
 import { useBrief } from "@/components/brief-dialog";
-import landscapeAsset from "@/assets/african-landscape.jpg.asset.json";
+import { EditorialHero } from "@/components/editorial-hero";
 import { RegionMap } from "@/components/region-map";
 import { Button } from "@/components/ui/button";
 import {
@@ -87,104 +87,7 @@ function Index() {
   return (
     <>
       <div className="bg-background text-foreground">
-        <section className="editorial-hero wrap">
-          <p className="eyebrow hero-eyebrow">
-            Ideas without borders <span /> Harare, Zimbabwe
-          </p>
-          <svg viewBox="0 0 1200 230" className="hero-wordmark" role="img" aria-label="ChipSoft">
-            <defs>
-              <clipPath id="chipsoft-type">
-                <text
-                  x="600"
-                  y="207"
-                  textAnchor="middle"
-                  textLength="1200"
-                  lengthAdjust="spacingAndGlyphs"
-                  fontFamily="Inter, sans-serif"
-                  fontSize="241"
-                  fontWeight="800"
-                  letterSpacing="-14"
-                >
-                  CHIPSOFT
-                </text>
-              </clipPath>
-            </defs>
-            <image
-              href={landscapeAsset.url}
-              width="1200"
-              height="675"
-              y="-130"
-              preserveAspectRatio="xMidYMid slice"
-              clipPath="url(#chipsoft-type)"
-            />
-          </svg>
-          <div className="hero-scene" aria-hidden="true">
-            <img
-              src={landscapeAsset.url}
-              alt=""
-              width={1792}
-              height={1008}
-              fetchPriority="high"
-              className="size-full object-cover"
-            />
-          </div>
-          <div className="hero-content animate-rise">
-            <h1 className="text-[clamp(2.6rem,4.6vw,4.5rem)] font-extrabold leading-[0.98] tracking-tight">
-              Building Africa's <span className="text-primary">digital future.</span>
-            </h1>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground md:text-base">
-              We design and build websites, apps, brands and practical AI for organisations that
-              want to work smarter and reach more people.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <Button variant="glow" size="pill" onClick={() => openBrief()}>
-                Start a Project <ArrowRight />
-              </Button>
-              <Button asChild variant="quiet" size="pill">
-                <a href="#work">Explore Our Work</a>
-              </Button>
-            </div>
-          </div>
-          <aside className="hero-rail" aria-label="Our capabilities">
-            <span className="text-4xl" aria-hidden="true">
-              ✳
-            </span>
-            <p className="eyebrow">
-              Design.
-              <br />
-              Build.
-              <br />
-              Connect.
-            </p>
-            {[
-              { icon: ShoppingBasket, label: "Web & apps" },
-              { icon: Nfc, label: "Brand & marketing" },
-              { icon: Bot, label: "Practical AI" },
-            ].map((item) => (
-              <div key={item.label} className="border-t pt-5">
-                <item.icon className="mx-auto size-6" strokeWidth={1} />
-                <p className="mt-2 text-[10px] leading-tight">{item.label}</p>
-              </div>
-            ))}
-          </aside>
-          <div className="hero-bottom">
-            <div className="flex flex-wrap gap-6 text-xs">
-              <p>
-                <strong className="block text-lg">06</strong>Core services
-              </p>
-              <p className="border-l pl-6">
-                <strong className="block text-lg">Harare</strong>Made in Zimbabwe
-              </p>
-              <p className="border-l pl-6">
-                <strong className="block text-lg">Human-first</strong>Practical AI
-              </p>
-            </div>
-            <Link to="/ai" className="flex items-center gap-4 text-xs uppercase tracking-[0.2em]">
-              Explore ChipSoft AI <ArrowRight className="size-4" />
-            </Link>
-          </div>
-          <p className="hero-caption">AI-generated landscape · Illustrative, not a real location</p>
-        </section>
+        <EditorialHero />
 
         <section aria-labelledby="services-heading" className="pb-16 lg:pb-24">
           <div className="wrap">

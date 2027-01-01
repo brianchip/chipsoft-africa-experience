@@ -279,16 +279,42 @@
 }
 .hero-eyebrow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 18px;
   font-size: 10px;
   letter-spacing: 0.3em;
   color: var(--foreground);
 }
-.hero-eyebrow span {
+.hero-eyebrow .hero-rule {
   width: 90px;
   height: 1px;
   background: var(--border);
+}
+.hero-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted-foreground);
+  letter-spacing: 0.2em;
+}
+.hero-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--primary);
+  animation: hero-pulse 2.6s ease-in-out infinite;
+}
+@keyframes hero-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.8);
+  }
 }
 .hero-wordmark {
   position: relative;
@@ -297,6 +323,10 @@
   width: 92%;
   margin-top: 12px;
 }
+.hero-wordmark-image {
+  transform: translate(calc(var(--mx, 0) * 6px), calc(var(--my, 0) * 4px));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 .hero-scene {
   position: absolute;
   z-index: -1;
@@ -304,10 +334,18 @@
   right: 0;
   top: 185px;
   height: 430px;
+  overflow: hidden;
   mask-image:
     linear-gradient(to right, transparent, black 42%),
     linear-gradient(to bottom, transparent, black 28%, black 70%, transparent);
   mask-composite: intersect;
+}
+.hero-scene-img {
+  transform: scale(1.04) translate(calc(var(--mx, 0) * -10px), calc(var(--my, 0) * -7px));
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    object-position 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: transform;
 }
 .hero-content {
   position: relative;
@@ -320,18 +358,57 @@
   position: absolute;
   top: 60px;
   right: 0;
-  width: 64px;
+  width: 72px;
   display: grid;
-  gap: 24px;
+  gap: 10px;
   text-align: center;
   z-index: 4;
   background: var(--background);
-  padding-bottom: 20px;
+  padding-bottom: 14px;
 }
 .hero-rail .eyebrow {
   font-size: 9px;
   letter-spacing: 0.13em;
   color: var(--foreground);
+}
+.hero-rail-mark {
+  padding-bottom: 10px;
+  color: var(--foreground);
+  transition: color 0.2s ease;
+}
+.hero-rail-mark:hover {
+  color: var(--primary);
+}
+.hero-star {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.hero-rail-mark:hover .hero-star {
+  transform: rotate(45deg);
+}
+.hero-rail-item {
+  width: 100%;
+  cursor: pointer;
+  border-top: 1px solid var(--border);
+  border-left: 2px solid transparent;
+  padding: 16px 4px 10px;
+  color: var(--foreground);
+  background: transparent;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+.hero-rail-item:hover {
+  color: var(--primary);
+  background: color-mix(in oklab, var(--secondary) 55%, transparent);
+  transform: translateY(-1px);
+}
+.hero-rail-item.is-active {
+  color: var(--primary);
+  border-left-color: var(--primary);
+  background: var(--card);
 }
 .hero-bottom {
   display: flex;
@@ -388,7 +465,7 @@
     gap: 8px;
     letter-spacing: 0.16em;
   }
-  .hero-eyebrow span {
+  .hero-eyebrow .hero-rule {
     width: 18px;
   }
   .hero-wordmark {
@@ -396,7 +473,25 @@
     margin-top: 18px;
   }
   .hero-rail {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    background: transparent;
+    padding-bottom: 18px;
+  }
+  .hero-rail-mark {
     display: none;
+  }
+  .hero-rail-item {
+    border-left: 0;
+    border-top: 2px solid var(--border);
+    padding: 10px 6px;
+  }
+  .hero-rail-item.is-active {
+    border-top-color: var(--primary);
   }
   .hero-scene {
     top: 110px;
